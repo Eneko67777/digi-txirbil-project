@@ -2,30 +2,73 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import {
   ArrowRight,
+  CarFront,
+  Cog,
   Factory,
   Gauge,
+  Plane,
+  ScanLine,
   Settings,
   ShieldCheck,
+  TrainFront,
+  Zap,
   Wrench,
 } from "lucide-react";
 import Link from "next/link";
 
 const sectores = [
   {
-    nombre: "Eólico",
-    descripcion: "Piezas resistentes para componentes de generación energética.",
+    nombre: "Aeronáutica",
+    descripcion: "Componentes de precisión para aplicaciones de alta exigencia.",
+    icon: Plane,
+  },
+  {
+    nombre: "Automoción",
+    descripcion: "Piezas mecanizadas con calidad y repetibilidad de proceso.",
+    icon: CarFront,
+  },
+  {
+    nombre: "Energía",
+    descripcion: "Soluciones para equipos de generación y sistemas energéticos.",
+    icon: Zap,
+  },
+  {
+    nombre: "Maquinaria industrial",
+    descripcion: "Fabricación a plano para conjuntos y equipos industriales.",
+    icon: Factory,
   },
   {
     nombre: "Ferroviario",
-    descripcion: "Mecanizado preciso para componentes exigentes y seguros.",
+    descripcion: "Mecanizado fiable para componentes técnicos y seguros.",
+    icon: TrainFront,
+  },
+];
+
+const capacidades = [
+  {
+    nombre: "Mecanizado CNC de 3 ejes",
+    descripcion: "Centros verticales para operaciones de fresado de precisión.",
+    icon: Cog,
   },
   {
-    nombre: "Aeronáutico",
-    descripcion: "Procesos controlados para cumplir tolerancias críticas.",
+    nombre: "Mecanizado CNC de 5 ejes",
+    descripcion: "Geometrías complejas en una misma preparación de pieza.",
+    icon: Settings,
   },
   {
-    nombre: "Hidráulico y sanitario",
-    descripcion: "Fabricación fiable para aplicaciones técnicas y sanitarias.",
+    nombre: "Torneado CNC",
+    descripcion: "Tornos de 2 ejes, herramienta motorizada y cabezal móvil.",
+    icon: Gauge,
+  },
+  {
+    nombre: "Rectificado",
+    descripcion: "Rectificado cilíndrico CNC para acabados de precisión.",
+    icon: Wrench,
+  },
+  {
+    nombre: "Metrología tridimensional",
+    descripcion: "Control dimensional para verificar las piezas fabricadas.",
+    icon: ScanLine,
   },
 ];
 
@@ -51,22 +94,24 @@ export default function Home() {
           <div>
             <div className="mb-6 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-amber-400">
               <span className="h-px w-10 bg-amber-400" />
-              Mecanizado de precisión desde 1994
+              Fabricación industrial desde 1994
             </div>
             <h1 className="max-w-3xl text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-              Precisión industrial.
-              <span className="block text-slate-300">Datos que dan respuesta.</span>
+              Mecanizado de precisión para la industria.
+              <span className="block text-slate-300">
+                Fiabilidad en cada pieza.
+              </span>
             </h1>
             <p className="mt-6 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg">
-              TXIRBIL Planta 4.0 digitaliza la producción, la calidad y el
-              mantenimiento para mejorar decisiones en cada turno.
+              Desde 1994, convertimos planos exigentes en componentes fiables
+              mediante experiencia, tecnología CNC y control de calidad.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/protected"
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-amber-400 px-6 text-sm font-bold text-slate-950 transition-colors hover:bg-amber-300"
               >
-                Acceder a la planta
+                Acceso a planta
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <a
@@ -84,18 +129,18 @@ export default function Home() {
               <div className="flex items-center justify-between border-b border-white/10 pb-4">
                 <div>
                   <p className="text-xs uppercase tracking-[0.18em] text-slate-400">
-                    Estado de planta
+                    Capacidad productiva
                   </p>
-                  <p className="mt-1 font-semibold">TXIRBIL / turno mañana</p>
+                  <p className="mt-1 font-semibold">TXIRBIL / Bizkaia</p>
                 </div>
-                <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_16px_#34d399]" />
+                <Factory className="h-5 w-5 text-amber-400" />
               </div>
               <div className="grid grid-cols-2 gap-px bg-white/10">
                 {[
                   ["8", "máquinas"],
                   ["3", "turnos"],
                   ["34", "personas"],
-                  ["ISO", "9001"],
+                  ["1994", "fundación"],
                 ].map(([valor, etiqueta]) => (
                   <div key={etiqueta} className="bg-slate-900 p-5">
                     <p className="text-2xl font-bold text-amber-400">{valor}</p>
@@ -105,14 +150,14 @@ export default function Home() {
                   </div>
                 ))}
               </div>
-              <div className="mt-4 grid grid-cols-3 gap-2">
-                {[72, 88, 64].map((altura, index) => (
-                  <div key={index} className="flex h-16 items-end rounded-sm bg-slate-950/70 px-2 pb-2">
-                    <div
-                      className="w-full rounded-sm bg-slate-500"
-                      style={{ height: `${altura}%` }}
-                    />
-                  </div>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {["Mecanizado CNC", "Calidad", "Trazabilidad"].map((item) => (
+                  <span
+                    key={item}
+                    className="border border-white/10 bg-slate-950/70 px-3 py-2 text-xs font-medium text-slate-300"
+                  >
+                    {item}
+                  </span>
                 ))}
               </div>
             </div>
@@ -134,12 +179,12 @@ export default function Home() {
             <p>
               Somos un taller familiar de mecanizado de precisión situado en
               Bizkaia. Desde 1994 fabricamos piezas a plano para sectores
-              industriales exigentes.
+              industriales exigentes, con fiabilidad y atención a cada detalle.
             </p>
             <p>
-              Nuestra plataforma conecta producción, calidad y mantenimiento
-              para aportar una visión común de la planta y actuar antes de que
-              un problema crezca.
+              Combinamos experiencia técnica, medios CNC y control de calidad
+              para acompañar cada proyecto desde el plano hasta la pieza
+              terminada.
             </p>
           </div>
         </div>
@@ -173,18 +218,18 @@ export default function Home() {
             </div>
             <Settings className="hidden h-10 w-10 text-muted-foreground/30 sm:block" />
           </div>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {sectores.map((sector, index) => (
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {sectores.map(({ nombre, descripcion, icon: Icon }) => (
               <article
-                key={sector.nombre}
+                key={nombre}
                 className="group rounded-lg border bg-card p-5 transition-transform hover:-translate-y-1 hover:shadow-lg"
               >
-                <div className="flex h-9 w-9 items-center justify-center rounded-md bg-slate-950 text-sm font-bold text-amber-400">
-                  0{index + 1}
+                <div className="flex h-10 w-10 items-center justify-center rounded-md bg-slate-950 text-amber-400">
+                  <Icon className="h-5 w-5" aria-hidden="true" />
                 </div>
-                <h3 className="mt-6 text-lg font-bold">{sector.nombre}</h3>
+                <h3 className="mt-6 text-lg font-bold">{nombre}</h3>
                 <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                  {sector.descripcion}
+                  {descripcion}
                 </p>
               </article>
             ))}
@@ -198,11 +243,22 @@ export default function Home() {
             Instalaciones
           </p>
           <h2 className="mt-3 text-3xl font-bold tracking-tight">
-            Parque de máquinas
+            Parque de máquinas y capacidades
           </h2>
         </div>
-        <div className="overflow-hidden rounded-lg border">
-          <table className="w-full text-left text-sm">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {capacidades.map(({ nombre, descripcion, icon: Icon }) => (
+            <article key={nombre} className="rounded-lg border bg-card p-5">
+              <Icon className="h-6 w-6 text-amber-600" aria-hidden="true" />
+              <h3 className="mt-4 font-bold">{nombre}</h3>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                {descripcion}
+              </p>
+            </article>
+          ))}
+        </div>
+        <div className="mt-8 overflow-x-auto rounded-lg border">
+          <table className="w-full min-w-[32rem] text-left text-sm">
             <thead className="bg-slate-950 text-white">
               <tr>
                 <th className="px-5 py-4 font-semibold">Código</th>
@@ -212,10 +268,17 @@ export default function Home() {
             </thead>
             <tbody>
               {maquinas.map(([codigo, nombre, anio]) => (
-                <tr key={codigo} className="border-t transition-colors hover:bg-muted/50">
-                  <td className="px-5 py-4 font-bold text-amber-700 dark:text-amber-400">{codigo}</td>
+                <tr
+                  key={codigo}
+                  className="border-t transition-colors hover:bg-muted/50"
+                >
+                  <td className="px-5 py-4 font-bold text-amber-700 dark:text-amber-400">
+                    {codigo}
+                  </td>
                   <td className="px-5 py-4">{nombre}</td>
-                  <td className="px-5 py-4 text-right tabular-nums text-muted-foreground">{anio}</td>
+                  <td className="px-5 py-4 text-right tabular-nums text-muted-foreground">
+                    {anio}
+                  </td>
                 </tr>
               ))}
             </tbody>
