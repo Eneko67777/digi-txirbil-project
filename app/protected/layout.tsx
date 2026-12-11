@@ -1,5 +1,4 @@
 import { redirect } from "next/navigation";
-import { SiteFooter } from "@/components/site-footer";
 import { ProtectedNavigation } from "@/components/protected-navigation";
 import { createClient } from "@/lib/supabase/server";
 
@@ -22,7 +21,6 @@ export default async function ProtectedLayout({
         <main className="mx-auto w-full max-w-7xl flex-1 p-4 sm:p-6 lg:p-8">
           {children}
         </main>
-        <SiteFooter />
       </div>
     </div>
   );
