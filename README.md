@@ -11,8 +11,15 @@
 
 ---
 
-## 1. Qué es
-_En 3–4 líneas: qué problema de TXIRBIL resuelve tu plataforma y para quién._
+## 1. Descripción del proyecto
+
+**TXIRBIL Planta 4.0** es una plataforma web para TXIRBIL Mecanizados S.L., un
+taller de mecanizado de precisión. Su objetivo es digitalizar la gestión de
+planta: centralizar las órdenes de fabricación, registrar partes de trabajo e
+incidencias, facilitar el seguimiento de calidad y ofrecer asistencia mediante
+IA. La aplicación está construida con **Next.js App Router**, **React**,
+**TypeScript** y **Tailwind CSS**; utiliza **Supabase Auth** para la
+autenticación y **Supabase Database (PostgreSQL)** para los datos.
 
 ## 2. Funcionalidades
 _Marca lo que está terminado y añade capturas en `docs/capturas/`._
@@ -26,8 +33,38 @@ _Marca lo que está terminado y añade capturas en `docs/capturas/`._
 - [ ] Asistente «Pregunta a la planta»
 - [ ] Aviso legal, privacidad y cookies
 
-## 3. Arquitectura
-_Dibuja (puede ser una imagen) quién habla con quién: navegador, Vercel (Next.js), Supabase (base de datos + Auth) y Gemini (IA). Indica dónde están guardadas las claves._
+## 3. Arquitectura del sistema
+
+```mermaid
+flowchart TD
+    C["Cliente<br/>Navegador o móvil"]
+
+    subgraph NX["Next.js · App Router (frontend y backend)"]
+        PUB["Rutas públicas<br/>/ y /legal/*"]
+        AUTH["Rutas de autenticación<br/>/auth/*"]
+        PROT["Rutas protegidas<br/>/protected/*"]
+        SERVER["Lógica de servidor<br/>sesión, datos y solicitudes de IA"]
+    end
+
+    SAUTH["Supabase Auth"]
+    DB["Supabase Database<br/>PostgreSQL + políticas RLS"]
+    AI["Módulo Asistente IA<br/>Vercel AI SDK"]
+    GEMINI["Google Gemini"]
+
+    C -->|"HTTPS"| PUB
+    C -->|"HTTPS"| AUTH
+    C -->|"HTTPS"| PROT
+    AUTH <--> SAUTH
+    PROT -->|"validación de sesión"| SAUTH
+    PROT -->|"consultas autorizadas"| DB
+    SERVER --> DB
+    SERVER --> AI
+    AI --> GEMINI
+```
+
+Las claves y credenciales se configuran mediante variables de entorno. Las
+claves secretas, incluida la de Gemini, se usan únicamente en el servidor y no
+se incluyen en el repositorio.
 
 ## 4. Datos y analítica
 _Tablas usadas, KPI calculados y las 3 conclusiones de negocio más importantes que has descubierto._
