@@ -1,0 +1,34 @@
+# Dependencias
+/node_modules/
+
+# Compilaciones y archivos generados
+/.next/
+/out/
+/build/
+/dist/
+/coverage/
+
+# Variables de entorno locales
+.env
+.env*.local
+.env.local
+
+# Archivos locales de TypeScript
+*.tsbuildinfo
+/next-env.d.ts
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Datos temporales y cachés
+.cache/
+.turbo/
+*.pem
+
+# Plataforma y sistema
+.vercel/
+.DS_Store
+Thumbs.db
