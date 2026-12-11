@@ -1,20 +1,29 @@
+import { redirect } from "next/navigation";
 import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
+import { ProtectedNavigation } from "@/components/protected-navigation";
+import { createClient } from "@/lib/supabase/server";
 
-// Todo lo que esté dentro de /protected exige haber iniciado sesión
-// (lo controla proxy.ts + lib/supabase/proxy.ts).
-export default function ProtectedLayout({
+export default async function ProtectedLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const supabase = await createClient();
+  const { data, error } = await supabase.auth.getClaims();
+
+  if (error || !data?.claims) {
+    redirect("/auth/login");
+  }
+
   return (
-    <main className="min-h-screen flex flex-col items-center">
-      <SiteHeader />
-      <div className="flex-1 w-full max-w-5xl flex flex-col gap-10 p-5">
-        {children}
+    <div className="min-h-screen bg-background md:flex">
+      <ProtectedNavigation />
+      <div className="flex min-h-screen min-w-0 flex-1 flex-col">
+        <main className="mx-auto w-full max-w-7xl flex-1 p-4 sm:p-6 lg:p-8">
+          {children}
+        </main>
+        <SiteFooter />
       </div>
-      <SiteFooter />
-    </main>
+    </div>
   );
 }
