@@ -76,6 +76,7 @@ export function ProtectedNavigation() {
           type="button"
           variant="outline"
           size="icon"
+          className="h-11 w-11"
           aria-label="Abrir menú de navegación"
           aria-expanded={isOpen}
           aria-controls="protected-sidebar"
@@ -108,7 +109,7 @@ export function ProtectedNavigation() {
             variant="ghost"
             size="icon"
             aria-label="Cerrar menú"
-            className="md:hidden"
+            className="h-11 w-11 md:hidden"
             onClick={() => setIsOpen(false)}
           >
             <X aria-hidden="true" />
@@ -145,7 +146,7 @@ export function ProtectedNavigation() {
           })}
         </nav>
 
-        <div className="mt-auto border-t pt-4 [&>button]:w-full [&>button]:justify-start">
+        <div className="mt-auto border-t pt-4 [&>button]:min-h-11 [&>button]:w-full [&>button]:justify-start">
           <LogoutButton />
         </div>
       </aside>

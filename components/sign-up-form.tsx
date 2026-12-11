@@ -75,6 +75,7 @@ export function SignUpForm({
                 <Input
                   id="email"
                   type="email"
+                  className="min-h-11"
                   placeholder="nombre@empresa.es"
                   required
                   value={email}
@@ -88,6 +89,7 @@ export function SignUpForm({
                 <Input
                   id="password"
                   type="password"
+                  className="min-h-11"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -100,13 +102,18 @@ export function SignUpForm({
                 <Input
                   id="repeat-password"
                   type="password"
+                  className="min-h-11"
                   required
                   value={repeatPassword}
                   onChange={(e) => setRepeatPassword(e.target.value)}
                 />
               </div>
               {error && <p className="text-sm text-red-500">{error}</p>}
-              <Button type="submit" className="w-full" disabled={isLoading}>
+              <Button
+                type="submit"
+                className="min-h-11 w-full"
+                disabled={isLoading}
+              >
                 {isLoading ? "Creando cuenta..." : "Crear cuenta"}
               </Button>
             </div>

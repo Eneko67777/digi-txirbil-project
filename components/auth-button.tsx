@@ -20,10 +20,10 @@ export async function AuthButton() {
     </div>
   ) : (
     <div className="flex gap-2">
-      <Button asChild size="sm" variant={"outline"}>
+      <Button asChild size="sm" variant="outline" className="min-h-11">
         <Link href="/auth/login">Iniciar sesión</Link>
       </Button>
-      <Button asChild size="sm" variant={"default"}>
+      <Button asChild size="sm" variant="default" className="min-h-11">
         <Link href="/auth/sign-up">Registrarse</Link>
       </Button>
     </div>

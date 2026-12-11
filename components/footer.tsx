@@ -25,7 +25,7 @@ export function Footer() {
               <Link
                 key={href}
                 href={href}
-                className="transition-colors hover:text-white hover:underline"
+                className="inline-flex min-h-11 items-center transition-colors hover:text-white hover:underline"
               >
                 {texto}
               </Link>

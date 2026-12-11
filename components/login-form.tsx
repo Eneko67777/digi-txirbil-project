@@ -69,6 +69,7 @@ export function LoginForm({
                 <Input
                   id="email"
                   type="email"
+                  className="min-h-11"
                   placeholder="nombre@empresa.es"
                   required
                   value={email}
@@ -88,13 +89,18 @@ export function LoginForm({
                 <Input
                   id="password"
                   type="password"
+                  className="min-h-11"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                 />
               </div>
               {error && <p className="text-sm text-red-500">{error}</p>}
-              <Button type="submit" className="w-full" disabled={isLoading}>
+              <Button
+                type="submit"
+                className="min-h-11 w-full"
+                disabled={isLoading}
+              >
                 {isLoading ? "Accediendo..." : "Iniciar sesión"}
               </Button>
             </div>

@@ -188,7 +188,7 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="mt-12 grid gap-px overflow-hidden rounded-lg border bg-border sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-lg border bg-border sm:grid-cols-2 lg:grid-cols-4">
           {[
             { icon: Factory, valor: "34", etiqueta: "profesionales" },
             { icon: Gauge, valor: "8", etiqueta: "máquinas" },
@@ -217,7 +217,7 @@ export default function Home() {
             </div>
             <Settings className="hidden h-10 w-10 text-muted-foreground/30 sm:block" />
           </div>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {sectores.map(({ nombre, descripcion, icon: Icon }) => (
               <article
                 key={nombre}
@@ -245,7 +245,7 @@ export default function Home() {
             Parque de máquinas y capacidades
           </h2>
         </div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {capacidades.map(({ nombre, descripcion, icon: Icon }) => (
             <article key={nombre} className="rounded-lg border bg-card p-5">
               <Icon className="h-6 w-6 text-amber-600" aria-hidden="true" />
@@ -256,32 +256,20 @@ export default function Home() {
             </article>
           ))}
         </div>
-        <div className="mt-8 overflow-x-auto rounded-lg border">
-          <table className="w-full min-w-[32rem] text-left text-sm">
-            <thead className="bg-slate-950 text-white">
-              <tr>
-                <th className="px-5 py-4 font-semibold">Código</th>
-                <th className="px-5 py-4 font-semibold">Máquina</th>
-                <th className="px-5 py-4 text-right font-semibold">Año</th>
-              </tr>
-            </thead>
-            <tbody>
-              {maquinas.map(([codigo, nombre, anio]) => (
-                <tr
-                  key={codigo}
-                  className="border-t transition-colors hover:bg-muted/50"
-                >
-                  <td className="px-5 py-4 font-bold text-amber-700 dark:text-amber-400">
-                    {codigo}
-                  </td>
-                  <td className="px-5 py-4">{nombre}</td>
-                  <td className="px-5 py-4 text-right tabular-nums text-muted-foreground">
-                    {anio}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {maquinas.map(([codigo, nombre, anio]) => (
+            <article key={codigo} className="rounded-lg border bg-card p-4">
+              <div className="flex items-center justify-between gap-3">
+                <p className="font-bold text-amber-700 dark:text-amber-400">
+                  {codigo}
+                </p>
+                <p className="text-sm tabular-nums text-muted-foreground">
+                  {anio}
+                </p>
+              </div>
+              <p className="mt-2 text-sm leading-6">{nombre}</p>
+            </article>
+          ))}
         </div>
       </section>
 

@@ -82,6 +82,7 @@ export function ForgotPasswordForm({
                   <Input
                     id="email"
                     type="email"
+                    className="min-h-11"
                     placeholder="nombre@empresa.es"
                     required
                     value={email}
@@ -89,7 +90,11 @@ export function ForgotPasswordForm({
                   />
                 </div>
                 {error && <p className="text-sm text-red-500">{error}</p>}
-                <Button type="submit" className="w-full" disabled={isLoading}>
+                <Button
+                  type="submit"
+                  className="min-h-11 w-full"
+                  disabled={isLoading}
+                >
                   {isLoading ? "Enviando..." : "Enviar instrucciones"}
                 </Button>
               </div>
